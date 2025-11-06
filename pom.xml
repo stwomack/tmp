@@ -47,11 +47,6 @@
             <artifactId>temporal-sdk</artifactId>
             <version>${temporal.version}</version>
         </dependency>
-        <dependency>
-            <groupId>io.temporal</groupId>
-            <artifactId>temporal-spring-boot-starter-alpha</artifactId>
-            <version>${temporal.version}</version>
-        </dependency>
 
         <!-- Azure SDK for Resource Management -->
         <dependency>
