@@ -59,7 +59,7 @@ public class InfrastructureProvisioningWorkflowImpl implements InfrastructurePro
 
     @Override
     public InfrastructureProvisioningResult provisionInfrastructure(InfrastructureProvisioningInput input) {
-        Instant startTime = Workflow.now();
+        Instant startTime = Instant.ofEpochMilli(Workflow.currentTimeMillis());
         logger.info("Starting infrastructure provisioning for project: {} environment: {}",
                 input.getProjectName(), input.getEnvironment());
 
@@ -168,7 +168,7 @@ public class InfrastructureProvisioningWorkflowImpl implements InfrastructurePro
             logger.info("Backup validated successfully");
 
             // Complete workflow
-            Instant endTime = Workflow.now();
+            Instant endTime = Instant.ofEpochMilli(Workflow.currentTimeMillis());
             resultBuilder.endTime(endTime).status("SUCCESS");
 
             logger.info("Infrastructure provisioning completed successfully. Duration: {} seconds",
@@ -178,7 +178,7 @@ public class InfrastructureProvisioningWorkflowImpl implements InfrastructurePro
 
         } catch (Exception e) {
             logger.error("Infrastructure provisioning failed", e);
-            resultBuilder.status("FAILED").endTime(Workflow.now());
+            resultBuilder.status("FAILED").endTime(Instant.ofEpochMilli(Workflow.currentTimeMillis()));
             throw new RuntimeException("Infrastructure provisioning failed: " + e.getMessage(), e);
         }
     }
