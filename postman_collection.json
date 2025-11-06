@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Temporal Azure Infrastructure Provisioning API",
+    "description": "Collection for testing the Infrastructure Provisioning REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/infrastructure/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "infrastructure", "health"]
+        }
+      }
+    },
+    {
+      "name": "Start Sample Provisioning - Dev",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/infrastructure/provision/sample?project=myapp&env=dev",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "infrastructure", "provision", "sample"],
+          "query": [
+            {
+              "key": "project",
+              "value": "myapp"
+            },
+            {
+              "key": "env",
+              "value": "dev"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Start Sample Provisioning - Prod",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/infrastructure/provision/sample?project=myapp&env=prod",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "infrastructure", "provision", "sample"],
+          "query": [
+            {
+              "key": "project",
+              "value": "myapp"
+            },
+            {
+              "key": "env",
+              "value": "prod"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Start Custom Provisioning",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectName\": \"myapp\",\n  \"environment\": \"prod\",\n  \"databaseName\": \"appdb\",\n  \"aksConfig\": {\n    \"clusterName\": \"myapp-aks-prod\",\n    \"resourceGroupName\": \"myapp-rg-prod\",\n    \"region\": \"eastus\",\n    \"dnsPrefix\": \"myapp-prod\",\n    \"nodeCount\": 5,\n    \"vmSize\": \"Standard_DS3_v2\",\n    \"kubernetesVersion\": \"1.27.0\"\n  },\n  \"primaryDbConfig\": {\n    \"serverName\": \"myapp-db-primary\",\n    \"resourceGroupName\": \"myapp-rg-prod\",\n    \"region\": \"eastus\",\n    \"administratorLogin\": \"dbadmin\",\n    \"administratorPassword\": \"SecureP@ssw0rd!\",\n    \"coordinatorVCores\": \"8\",\n    \"coordinatorStorageQuotaInMb\": \"262144\",\n    \"enableHa\": true,\n    \"postgresqlVersion\": \"15\"\n  },\n  \"backupDbConfig\": {\n    \"serverName\": \"myapp-db-backup\",\n    \"resourceGroupName\": \"myapp-rg-prod\",\n    \"region\": \"westus\",\n    \"administratorLogin\": \"dbadmin\",\n    \"administratorPassword\": \"SecureP@ssw0rd!\",\n    \"coordinatorVCores\": \"4\",\n    \"coordinatorStorageQuotaInMb\": \"131072\",\n    \"enableHa\": false,\n    \"postgresqlVersion\": \"15\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/infrastructure/provision",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "infrastructure", "provision"]
+        }
+      }
+    }
+  ]
+}

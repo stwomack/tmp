@@ -1,0 +1,9 @@
+# Development Profile Configuration
+temporal:
+  workflow:
+    start-on-boot: true
+
+logging:
+  level:
+    com.example.temporal: DEBUG
+    io.temporal: DEBUG

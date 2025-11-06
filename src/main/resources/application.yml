@@ -1,0 +1,30 @@
+# Spring Boot Configuration
+spring:
+  application:
+    name: temporal-azure-infrastructure
+
+server:
+  port: 8080
+
+# Temporal Configuration
+temporal:
+  service:
+    host: localhost
+    port: 7233
+  namespace: default
+  task-queue: infrastructure-provisioning
+  worker:
+    auto-start: true
+  workflow:
+    # Set to true to auto-start a demo workflow on application boot
+    start-on-boot: false
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.example.temporal: DEBUG
+    io.temporal: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,14 @@
+# Production Profile Configuration
+temporal:
+  service:
+    # Update with your production Temporal service address
+    host: temporal.production.example.com
+    port: 7233
+  namespace: production
+  workflow:
+    start-on-boot: false
+
+logging:
+  level:
+    root: WARN
+    com.example.temporal: INFO
